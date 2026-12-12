@@ -429,7 +429,7 @@ if (courses.length) {
 }
 
 // ── Projects ──
-const projects = dv.pages('"Projects"').where((p) => !skip(p) && p.status !== "archived")
+const projects = dv.pages('"Projects"').where((p) => !skip(p) && p.file.folder === "Projects" && p.status !== "archived")
   .array()
   .sort((a, b) => ((a.status ?? "active") !== "active") - ((b.status ?? "active") !== "active") || b.file.mtime.toMillis() - a.file.mtime.toMillis())
   .slice(0, 6);
