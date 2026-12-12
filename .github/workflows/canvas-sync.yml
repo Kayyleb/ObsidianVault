@@ -1,0 +1,45 @@
+name: Canvas sync
+
+on:
+  schedule:
+    - cron: "23 */3 * * *"   # every 3 hours
+  workflow_dispatch:          # "Run workflow" button in the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: canvas-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pull courses and assignments from Canvas
+        env:
+          CANVAS_URL: https://oit.instructure.com
+          CANVAS_TOKEN: ${{ secrets.CANVAS_TOKEN }}
+          CANVAS_EXCLUDE: ${{ vars.CANVAS_EXCLUDE }}
+          VAULT_TZ: America/Los_Angeles
+        run: python3 .sync/canvas/canvas_sync.py
+
+      - name: Commit and push changes
+        run: |
+          git config user.name "canvas-sync"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A School/Canvas
+          if git diff --cached --quiet; then
+            echo "Nothing changed in Canvas."
+            exit 0
+          fi
+          git commit -q -m "canvas sync: $(TZ=America/Los_Angeles date '+%Y-%m-%d %H:%M')"
+          # A device may have pushed meanwhile: rebase onto it and retry.
+          for i in 1 2 3; do
+            git pull --rebase -q && git push -q && exit 0
+            sleep 10
+          done
+          exit 1

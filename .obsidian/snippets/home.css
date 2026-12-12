@@ -1,0 +1,113 @@
+/* Homepage styling for Home.md (cssclasses: home).
+   Uses your theme's colours, so it works in dark and light mode. */
+
+.home {
+  --file-line-width: 1160px;
+  --home-card: var(--background-secondary);
+  --home-border: var(--background-modifier-border);
+  --home-accent: var(--interactive-accent);
+  --home-accent-soft: hsla(var(--interactive-accent-hsl), 0.15);
+  --home-radius: 14px;
+}
+.home .inline-title,
+.home .metadata-container,
+.home .embedded-backlinks,
+.home .mod-header { display: none; }
+.home .block-language-dataviewjs { margin: 0; }
+
+.home-root { font-size: 15px; line-height: 1.5; padding-top: 12px; }
+.home-root button { box-shadow: none; }
+.home-icon { display: inline-flex; width: 16px; height: 16px; flex: none; }
+.home-icon svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Header */
+.home-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 24px; }
+.home-header-text { display: flex; flex-direction: column; gap: 6px; }
+.home-path { font-family: var(--font-monospace); font-size: 13px; color: var(--text-muted); }
+.home-title { font-size: 44px; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; color: var(--text-normal); }
+.home-sub { font-size: 16px; color: var(--text-muted); }
+.home-badge { display: flex; align-items: center; gap: 8px; font-family: var(--font-monospace); font-size: 13px; color: var(--text-muted);
+  background: var(--home-card); border: 1px solid var(--home-border); border-radius: 999px; padding: 8px 14px; }
+.home-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-green); }
+
+/* Quick actions */
+.home-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+.home-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 10px;
+  background: var(--home-card); border: 1px solid var(--home-border); color: var(--text-normal); font-size: 15px; cursor: pointer; }
+.home-btn:hover { background: var(--background-modifier-hover); }
+.home-btn.is-primary { background: var(--home-accent); border-color: transparent; color: var(--text-on-accent); font-weight: 600; }
+.home-btn.is-primary:hover { background: var(--interactive-accent-hover); }
+.home-count { font-family: var(--font-monospace); font-size: 12px; background: var(--background-modifier-border); border-radius: 6px; padding: 1px 6px; }
+
+/* Columns and cards */
+.home-cols { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+.home-main { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+.home-side { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+.home-card { background: var(--home-card); border: 1px solid var(--home-border); border-radius: var(--home-radius);
+  padding: 22px 24px; display: flex; flex-direction: column; gap: 4px; }
+.home-card-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+.home-h { font-size: 18px; font-weight: 600; color: var(--text-normal); }
+.home-section { display: flex; flex-direction: column; gap: 12px; }
+.home-meta { font-family: var(--font-monospace); font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+.home-muted { color: var(--text-muted); }
+.home-small { font-size: 12px; color: var(--text-muted); }
+.home-mono { font-family: var(--font-monospace); font-size: 14px; }
+.home-empty { color: var(--text-muted); font-size: 14px; padding: 6px 0; }
+.home-grow { flex: 1; min-width: 0; }
+.home-ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.home-link { color: var(--text-accent); cursor: pointer; text-decoration: none; }
+.home-link:hover { text-decoration: underline; }
+
+/* Today */
+.home-task { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 4px; border-bottom: 1px solid var(--home-border); cursor: pointer; }
+.home-task:last-child { border-bottom: 0; }
+.home-task input { margin: 0; flex: none; }
+.home-task-text { flex: 1; min-width: 0; }
+.home-task.is-done .home-task-text { color: var(--text-faint); text-decoration: line-through; }
+.home-tag { font-family: var(--font-monospace); font-size: 12px; color: var(--text-accent); background: var(--home-accent-soft); border-radius: 6px; padding: 2px 8px; }
+
+/* Due soon */
+.home-table-wrap { overflow-x: auto; }
+.home-root table.home-table { width: 100%; min-width: 460px; border-collapse: collapse; font-size: 14px; margin: 0; }
+.home-root .home-table th { text-align: left; font-family: var(--font-monospace); font-size: 12px; font-weight: 500; color: var(--text-muted);
+  padding: 6px 8px 10px 0; border: 0; background: none; }
+.home-root .home-table td { padding: 12px 8px 12px 0; border: 0; border-top: 1px solid var(--home-border); background: none; }
+.home-root .home-table th:last-child, .home-root .home-table td:last-child { text-align: right; padding-right: 0; white-space: nowrap; }
+.home-ext { display: inline-flex; margin-left: 6px; color: var(--text-faint); vertical-align: -2px; }
+.home-ext .home-icon { width: 13px; height: 13px; }
+.home-chip { font-family: var(--font-monospace); font-size: 12px; margin-left: 8px; padding: 2px 8px; border-radius: 6px;
+  color: var(--text-muted); background: var(--background-modifier-border); }
+.home-chip.is-amber { color: var(--color-yellow); background: rgba(var(--color-yellow-rgb), 0.15); }
+.home-chip.is-red { color: var(--color-red); background: rgba(var(--color-red-rgb), 0.15); }
+
+/* Courses */
+.home-courses { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.home-course { display: flex; flex-direction: column; gap: 10px; background: var(--home-card); border: 1px solid var(--home-border);
+  border-radius: var(--home-radius); padding: 18px 20px; cursor: pointer; }
+.home-course:hover { border-color: var(--home-accent); }
+.home-course-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.home-course-name { font-weight: 600; font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.home-bar { height: 6px; border-radius: 3px; background: var(--background-modifier-border); overflow: hidden; }
+.home-bar-fill { height: 100%; background: var(--home-accent); }
+.home-course-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; }
+.home-mini { font-size: 12px; padding: 2px 10px; height: auto; min-height: 28px; border-radius: 8px; background: transparent;
+  border: 1px solid var(--home-border); color: var(--text-muted); cursor: pointer; flex: none; }
+.home-mini:hover { color: var(--text-normal); border-color: var(--home-accent); }
+
+/* Sidebar rows */
+.home-row { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; border-radius: 8px; }
+.home-row:hover { background: var(--background-modifier-hover); }
+.home-project { border-bottom: 1px solid var(--home-border); border-radius: 0; padding: 4px 0; }
+.home-project:last-child { border-bottom: 0; }
+.home-project > .home-icon { color: var(--text-muted); width: 18px; height: 18px; }
+.home-pill { font-size: 12px; font-weight: 500; padding: 2px 10px; border-radius: 999px; color: var(--text-muted); background: var(--background-modifier-border); }
+.home-pill.is-active { color: var(--color-green); background: rgba(var(--color-green-rgb), 0.15); }
+.home-pill.is-done { color: var(--color-blue); background: rgba(var(--color-blue-rgb), 0.15); }
+.home-til-title { font-weight: 600; margin-bottom: 4px; }
+.home-til-body { font-size: 14px; color: var(--text-muted); }
+.home-til-body pre { margin: 8px 0 0; }
+
+/* Tags */
+.home-tags { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 28px; font-size: 13px; }
+.home-tagbtn { font-family: var(--font-monospace); font-size: 13px; padding: 6px 12px; height: auto; border-radius: 8px; cursor: pointer;
+  background: var(--home-card); border: 1px solid var(--home-border); color: var(--text-accent); }

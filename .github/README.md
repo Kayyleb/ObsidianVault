@@ -90,7 +90,54 @@ launchctl load ~/Library/LaunchAgents/com.obsidian.vault-sync.plist
 schtasks /Create /SC MINUTE /MO 5 /TN "Obsidian Vault Sync" /TR "powershell -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File $HOME\obsidian-vault\.sync\vault-sync.ps1"
 ```
 
-## 5. If two devices edit the same note
+## 5. Homepage (`Home.md`)
+
+A dashboard note with today's tasks, Canvas deadlines, course progress, projects, recent notes and
+your latest "Today I learned". It needs two community plugins and one CSS snippet (once per vault;
+the settings then sync to your other computers):
+
+1. Settings → Community plugins → Browse → install and enable **Dataview** and **Homepage**.
+2. Settings → Dataview → turn on **Enable JavaScript queries** (already set if you see it on).
+3. Settings → Appearance → CSS snippets → reload → turn on **home**.
+4. Settings → Homepage → set the homepage to **Home**, and "Use when opening normally" to
+   **Reading view**.
+
+How it finds things:
+
+| Section | Comes from |
+|---|---|
+| Today | Unfinished tasks due today or earlier (`- [ ] thing 📅 2026-12-12`), plus every task in today's daily note |
+| Due soon, Courses | `School/Canvas/`, filled by the Canvas sync below |
+| Course "notes" count | Notes that link to the course note, e.g. `course: "[[CST 356 Web Development]]"` in a lecture note |
+| Projects | Notes in `Projects/` with `status: active`, `paused`, `done` or `archived` (archived ones are hidden) |
+| Today I learned | The newest note in `TIL/` |
+| Inbox | Notes in `Inbox/` |
+
+The buttons create notes from `Templates/` (Lecture, Project, TIL, Daily). Edit those templates freely.
+
+## 6. Canvas sync
+
+A GitHub Action (`.github/workflows/canvas-sync.yml`) runs every 3 hours, reads your current
+courses and assignments from oit.instructure.com, and commits them as notes under
+`School/Canvas/`. Your devices pull them like any other change.
+
+One-time setup:
+
+1. In Canvas: Account → Settings → **+ New Access Token**. Purpose "Obsidian", leave the expiry
+   empty (or pick a date and repeat this when it expires). Copy the token.
+2. On GitHub: this repo → Settings → Secrets and variables → Actions → **New repository secret**.
+   Name `CANVAS_TOKEN`, paste the token. Don't put it anywhere else.
+3. Actions tab → **Canvas sync** → **Run workflow**. After a minute, `School/Canvas/` appears.
+
+Notes:
+- Notes in `School/Canvas/` are rewritten on every run. Write your own notes elsewhere and link
+  to them.
+- A course you don't want (orientation, a club): Settings → Secrets and variables → Actions →
+  Variables → `CANVAS_EXCLUDE` = comma-separated words from the course names, e.g. `orientation,club`.
+- Old courses drop off by themselves when their term ends.
+- If a run fails with "401", the token expired or was deleted: make a new one and update the secret.
+
+## 7. If two devices edit the same note
 
 Usually git merges it on its own. If both changed the **same lines**, you'll get a conflict notice:
 
