@@ -132,16 +132,16 @@ const card = (parent, title, meta) => {
 // Tweak these: band height in px, most-linked notes shown, always-visible labels, and the colour groups.
 const GRAPH = { height: 300, maxNodes: 350, labels: 7 };
 const graphGroups = [
-  { name: "School", color: "--color-purple", test: (p) => p.startsWith("School/") },
-  { name: "Projects", color: "--color-cyan", test: (p) => p.startsWith("Projects/") },
-  { name: "Daily", color: "--color-yellow", test: (p) => p.startsWith(`${dailyFolder || "Daily"}/`) },
-  { name: "TIL", color: "--color-blue", test: (p) => p.startsWith("TIL/") },
-  { name: "Other", color: "--text-muted", test: () => true },
+  { name: "School", color: "--home-g-school", test: (p) => p.startsWith("School/") },
+  { name: "Projects", color: "--home-g-projects", test: (p) => p.startsWith("Projects/") },
+  { name: "Daily", color: "--home-g-daily", test: (p) => p.startsWith(`${dailyFolder || "Daily"}/`) },
+  { name: "TIL", color: "--home-g-til", test: (p) => p.startsWith("TIL/") },
+  { name: "Other", color: "--home-g-other", test: () => true },
 ];
 
 // <graph-fn>
 function drawGraph(host, data, opt) {
-  const css = getComputedStyle(document.body);
+  const css = getComputedStyle(host);
   const colors = opt.groups.map((g) => css.getPropertyValue(g.color).trim() || "#888");
   const edgeColor = css.getPropertyValue("--text-faint").trim() || "#666";
   const labelColor = css.getPropertyValue("--text-muted").trim() || "#999";

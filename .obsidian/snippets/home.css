@@ -1,12 +1,36 @@
 /* Homepage styling for Home.md (cssclasses: home).
-   Uses your theme's colours, so it works in dark and light mode. */
+   Colours: edit the palette block below. Everything else uses your theme. */
+
+/* <palette> */
+/* Palette: Pine and rust (forest green accent) */
+.theme-dark .home {
+  --home-accent: #4e9a5e; --home-accent-rgb: 78,154,94; --home-on-accent: #0d1c11; --home-accent-text: #8fd19e;
+  --home-second-rgb: 210,117,78; --home-second-text: #eb9c7b;
+  --home-g-school: #4e9a5e; --home-g-projects: #d2754e; --home-g-daily: #d8c39a; --home-g-til: #9db59a; --home-g-other: #7d857c;
+}
+.theme-light .home {
+  --home-accent: #2f7a43; --home-accent-rgb: 47,122,67; --home-on-accent: #ffffff; --home-accent-text: #256a38;
+  --home-second-rgb: 180,84,47; --home-second-text: #9c4422;
+  --home-g-school: #2f7a43; --home-g-projects: #c4643c; --home-g-daily: #b39a62; --home-g-til: #6f9070; --home-g-other: #a3aaa1;
+}
+/* Forest tint and accent for all of Obsidian (delete this part to keep your theme's own colours) */
+body.theme-dark {
+  --background-primary: #151a16; --background-secondary: #1c231d; --background-modifier-border: #2b352d; --background-modifier-hover: #242d25;
+  --text-normal: #e3e8e3; --text-muted: #9aa59b; --text-faint: #68726a;
+  --accent-h: 136; --accent-s: 35%; --accent-l: 45%;
+}
+body.theme-light {
+  --background-primary: #f4f7f2; --background-secondary: #ffffff; --background-modifier-border: #dce4d8; --background-modifier-hover: #edf2ea;
+  --text-normal: #1d251f; --text-muted: #5a655c; --text-faint: #96a097;
+  --accent-h: 136; --accent-s: 35%; --accent-l: 33%;
+}
+/* </palette> */
 
 .home {
   --file-line-width: 1160px;
   --home-card: var(--background-secondary);
   --home-border: var(--background-modifier-border);
-  --home-accent: var(--interactive-accent);
-  --home-accent-soft: hsla(var(--interactive-accent-hsl), 0.15);
+  --home-accent-soft: rgba(var(--home-accent-rgb), 0.15);
   --home-radius: 14px;
 }
 .home .inline-title,
@@ -28,15 +52,15 @@
 .home-sub { font-size: 16px; color: var(--text-muted); }
 .home-badge { display: flex; align-items: center; gap: 8px; font-family: var(--font-monospace); font-size: 13px; color: var(--text-muted);
   background: var(--home-card); border: 1px solid var(--home-border); border-radius: 999px; padding: 8px 14px; }
-.home-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-green); }
+.home-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--home-accent); }
 
 /* Quick actions */
 .home-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
 .home-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 10px;
   background: var(--home-card); border: 1px solid var(--home-border); color: var(--text-normal); font-size: 15px; cursor: pointer; }
 .home-btn:hover { background: var(--background-modifier-hover); }
-.home-btn.is-primary { background: var(--home-accent); border-color: transparent; color: var(--text-on-accent); font-weight: 600; }
-.home-btn.is-primary:hover { background: var(--interactive-accent-hover); }
+.home-btn.is-primary { background: var(--home-accent); border-color: transparent; color: var(--home-on-accent); font-weight: 600; }
+.home-btn.is-primary:hover { filter: brightness(1.08); }
 .home-count { font-family: var(--font-monospace); font-size: 12px; background: var(--background-modifier-border); border-radius: 6px; padding: 1px 6px; }
 
 /* Columns and cards */
@@ -55,7 +79,7 @@
 .home-empty { color: var(--text-muted); font-size: 14px; padding: 6px 0; }
 .home-grow { flex: 1; min-width: 0; }
 .home-ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.home-link { color: var(--text-accent); cursor: pointer; text-decoration: none; }
+.home-link { color: var(--home-accent-text); cursor: pointer; text-decoration: none; }
 .home-link:hover { text-decoration: underline; }
 
 /* Today */
@@ -64,7 +88,7 @@
 .home-task input { margin: 0; flex: none; }
 .home-task-text { flex: 1; min-width: 0; }
 .home-task.is-done .home-task-text { color: var(--text-faint); text-decoration: line-through; }
-.home-tag { font-family: var(--font-monospace); font-size: 12px; color: var(--text-accent); background: var(--home-accent-soft); border-radius: 6px; padding: 2px 8px; }
+.home-tag { font-family: var(--font-monospace); font-size: 12px; color: var(--home-accent-text); background: var(--home-accent-soft); border-radius: 6px; padding: 2px 8px; }
 
 /* Due soon */
 .home-table-wrap { overflow-x: auto; }
@@ -77,7 +101,7 @@
 .home-ext .home-icon { width: 13px; height: 13px; }
 .home-chip { font-family: var(--font-monospace); font-size: 12px; margin-left: 8px; padding: 2px 8px; border-radius: 6px;
   color: var(--text-muted); background: var(--background-modifier-border); }
-.home-chip.is-amber { color: var(--color-yellow); background: rgba(var(--color-yellow-rgb), 0.15); }
+.home-chip.is-amber { color: var(--home-second-text); background: rgba(var(--home-second-rgb), 0.16); }
 .home-chip.is-red { color: var(--color-red); background: rgba(var(--color-red-rgb), 0.15); }
 
 /* Courses */
@@ -101,8 +125,8 @@
 .home-project:last-child { border-bottom: 0; }
 .home-project > .home-icon { color: var(--text-muted); width: 18px; height: 18px; }
 .home-pill { font-size: 12px; font-weight: 500; padding: 2px 10px; border-radius: 999px; color: var(--text-muted); background: var(--background-modifier-border); }
-.home-pill.is-active { color: var(--color-green); background: rgba(var(--color-green-rgb), 0.15); }
-.home-pill.is-done { color: var(--color-blue); background: rgba(var(--color-blue-rgb), 0.15); }
+.home-pill.is-active { color: var(--home-second-text); background: rgba(var(--home-second-rgb), 0.16); }
+.home-pill.is-done { color: var(--home-accent-text); background: var(--home-accent-soft); }
 .home-til-title { font-weight: 600; margin-bottom: 4px; }
 .home-til-body { font-size: 14px; color: var(--text-muted); }
 .home-til-body pre { margin: 8px 0 0; }
@@ -110,14 +134,15 @@
 /* Tags */
 .home-tags { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 28px; font-size: 13px; }
 .home-tagbtn { font-family: var(--font-monospace); font-size: 13px; padding: 6px 12px; height: auto; border-radius: 8px; cursor: pointer;
-  background: var(--home-card); border: 1px solid var(--home-border); color: var(--text-accent); }
+  background: var(--home-card); border: 1px solid var(--home-border); color: var(--home-accent-text); }
 
 /* Graph */
 .home-graph-card { margin-bottom: 24px; }
 .home-graph { position: relative; margin: 0 -8px; border-radius: 10px; overflow: hidden;
-  background: radial-gradient(ellipse at center, hsla(var(--interactive-accent-hsl), 0.07), transparent 70%); }
+  background: radial-gradient(ellipse at center, rgba(var(--home-accent-rgb), 0.08), transparent 70%); }
 .home-graph canvas { display: block; }
 .home-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 10px; font-size: 13px; color: var(--text-muted); }
 .home-legend-item { display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-monospace); font-size: 12px; }
 .home-legend-dot { width: 8px; height: 8px; border-radius: 50%; }
 .home-legend-open { margin-left: auto; }
+.home-task input { accent-color: var(--home-accent); }
