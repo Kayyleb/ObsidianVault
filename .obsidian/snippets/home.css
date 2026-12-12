@@ -27,7 +27,8 @@ body.theme-light {
 /* </palette> */
 
 .home {
-  --file-line-width: 1160px;
+  --file-line-width: 100%;   /* fill the pane (desktop only for now) */
+  --file-margins: 24px 36px;
   --home-card: var(--background-secondary);
   --home-border: var(--background-modifier-border);
   --home-accent-soft: rgba(var(--home-accent-rgb), 0.15);
@@ -38,6 +39,8 @@ body.theme-light {
 .home .embedded-backlinks,
 .home .mod-header { display: none; }
 .home .block-language-dataviewjs { margin: 0; }
+.home.markdown-preview-view .markdown-preview-sizer,
+.home .markdown-preview-view .markdown-preview-sizer { max-width: none; width: 100%; }
 
 .home-root { font-size: 15px; line-height: 1.5; padding-top: 12px; }
 .home-root button { box-shadow: none; }
@@ -65,8 +68,8 @@ body.theme-light {
 
 /* Columns and cards */
 .home-cols { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
-.home-main { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
-.home-side { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+.home-main { flex: 3 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+.home-side { flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
 .home-card { background: var(--home-card); border: 1px solid var(--home-border); border-radius: var(--home-radius);
   padding: 22px 24px; display: flex; flex-direction: column; gap: 4px; }
 .home-card-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }

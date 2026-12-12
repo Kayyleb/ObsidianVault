@@ -130,7 +130,7 @@ const card = (parent, title, meta) => {
 
 // ── Graph ──
 // Tweak these: band height in px, most-linked notes shown, always-visible labels, and the colour groups.
-const GRAPH = { height: 300, maxNodes: 350, labels: 7 };
+const GRAPH = { height: 380, maxNodes: 350, labels: 7 };
 const graphGroups = [
   { name: "School", color: "--home-g-school", test: (p) => p.startsWith("School/") },
   { name: "Projects", color: "--home-g-projects", test: (p) => p.startsWith("Projects/") },
