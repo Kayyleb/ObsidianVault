@@ -111,3 +111,13 @@
 .home-tags { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 28px; font-size: 13px; }
 .home-tagbtn { font-family: var(--font-monospace); font-size: 13px; padding: 6px 12px; height: auto; border-radius: 8px; cursor: pointer;
   background: var(--home-card); border: 1px solid var(--home-border); color: var(--text-accent); }
+
+/* Graph */
+.home-graph-card { margin-bottom: 24px; }
+.home-graph { position: relative; margin: 0 -8px; border-radius: 10px; overflow: hidden;
+  background: radial-gradient(ellipse at center, hsla(var(--interactive-accent-hsl), 0.07), transparent 70%); }
+.home-graph canvas { display: block; }
+.home-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 10px; font-size: 13px; color: var(--text-muted); }
+.home-legend-item { display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-monospace); font-size: 12px; }
+.home-legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+.home-legend-open { margin-left: auto; }

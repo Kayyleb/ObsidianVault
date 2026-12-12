@@ -112,6 +112,7 @@ How it finds things:
 | Projects | Notes in `Projects/` with `status: active`, `paused`, `done` or `archived` (archived ones are hidden) |
 | Today I learned | The newest note in `TIL/` |
 | Inbox | Notes in `Inbox/` |
+| Graph | Links between your notes, coloured by folder. Hover a note to light up its links, click to open it. Change the colours, height and note limit in the `GRAPH` and `graphGroups` lines near the top of `Home.md` |
 
 The buttons create notes from `Templates/` (Lecture, Project, TIL, Daily). Edit those templates freely.
 

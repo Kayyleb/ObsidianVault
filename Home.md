@@ -120,10 +120,6 @@ const inboxBtn = action("Inbox", "inbox", () => search("path:Inbox/"));
 el(inboxBtn, "span", "home-count", String(inboxCount));
 action("Search vault", "search", () => search(""));
 
-// ── Layout ──
-const cols = el(root, "div", "home-cols");
-const main = el(cols, "div", "home-main");
-const side = el(cols, "div", "home-side");
 const card = (parent, title, meta) => {
   const c = el(parent, "section", "home-card");
   const h = el(c, "div", "home-card-head");
@@ -131,6 +127,206 @@ const card = (parent, title, meta) => {
   if (meta) (typeof meta === "string" ? el(h, "span", "home-meta", meta) : h.appendChild(meta));
   return c;
 };
+
+// ── Graph ──
+// Tweak these: band height in px, most-linked notes shown, always-visible labels, and the colour groups.
+const GRAPH = { height: 300, maxNodes: 350, labels: 7 };
+const graphGroups = [
+  { name: "School", color: "--color-purple", test: (p) => p.startsWith("School/") },
+  { name: "Projects", color: "--color-cyan", test: (p) => p.startsWith("Projects/") },
+  { name: "Daily", color: "--color-yellow", test: (p) => p.startsWith(`${dailyFolder || "Daily"}/`) },
+  { name: "TIL", color: "--color-blue", test: (p) => p.startsWith("TIL/") },
+  { name: "Other", color: "--text-muted", test: () => true },
+];
+
+// <graph-fn>
+function drawGraph(host, data, opt) {
+  const css = getComputedStyle(document.body);
+  const colors = opt.groups.map((g) => css.getPropertyValue(g.color).trim() || "#888");
+  const edgeColor = css.getPropertyValue("--text-faint").trim() || "#666";
+  const labelColor = css.getPropertyValue("--text-muted").trim() || "#999";
+  const strongColor = css.getPropertyValue("--text-normal").trim() || "#ddd";
+  const bg = css.getPropertyValue("--background-secondary").trim() || "#111";
+  const mono = css.getPropertyValue("--font-monospace").trim() || "monospace";
+
+  const wrap = host.createDiv({ cls: "home-graph" });
+  wrap.style.height = `${opt.height}px`;
+  const canvas = wrap.createEl("canvas");
+  const ctx = canvas.getContext("2d");
+  const N = data.nodes;
+  const index = new Map(N.map((n, i) => [n.path, i]));
+  const E = data.edges.map(([s, t]) => [index.get(s), index.get(t)]);
+  const near = N.map(() => new Set());
+  for (const [a, b] of E) { near[a].add(b); near[b].add(a); }
+  const cache = opt.cache;
+  N.forEach((n, i) => {
+    const c = cache[n.path], ang = i * 2.39996, r = 12 * Math.sqrt(i + 1);
+    n.x = c ? c.x : Math.cos(ang) * r; n.y = c ? c.y : Math.sin(ang) * r;
+    n.vx = n.vy = 0;
+    n.r = 2.2 + Math.sqrt(n.deg) * 1.5;
+  });
+  const labelled = new Set([...N.keys()].sort((a, b) => N[b].deg - N[a].deg).slice(0, opt.labels));
+  const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  let alpha = N.length && N.every((n) => cache[n.path]) ? 0.06 : 1;
+  let W = 0, H = 0, dpr = 1, hover = -1, running = false;
+  const view = { sx: 1, sy: 1, x: 0, y: 0 };
+
+  function tick() {
+    const k = alpha, gx = 0.012 * Math.max(0.25, H / (W || 1)), gy = 0.03;
+    for (let i = 0; i < N.length; i++) {
+      const a = N[i];
+      for (let j = i + 1; j < N.length; j++) {
+        const b = N[j];
+        let dx = b.x - a.x, dy = b.y - a.y;
+        const d2 = dx * dx + dy * dy || 0.01;
+        if (d2 > 62500) continue;
+        const d = Math.sqrt(d2), f = Math.min(8, (700 * k) / d2);
+        dx /= d; dy /= d;
+        a.vx -= dx * f; a.vy -= dy * f; b.vx += dx * f; b.vy += dy * f;
+      }
+    }
+    for (const [i, j] of E) {
+      const a = N[i], b = N[j];
+      const dx = b.x - a.x, dy = b.y - a.y, d = Math.sqrt(dx * dx + dy * dy) || 0.01;
+      const f = ((d - 34) * 0.05 * k) / d;
+      a.vx += dx * f; a.vy += dy * f; b.vx -= dx * f; b.vy -= dy * f;
+    }
+    for (const n of N) {
+      n.vx = (n.vx - n.x * gx * k) * 0.6; n.vy = (n.vy - n.y * gy * k) * 0.6;
+      n.x += n.vx; n.y += n.vy;
+    }
+    alpha *= 0.982;
+  }
+  function fit(snap) {
+    if (!N.length || !W) return;
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    for (const n of N) { x0 = Math.min(x0, n.x); x1 = Math.max(x1, n.x); y0 = Math.min(y0, n.y); y1 = Math.max(y1, n.y); }
+    const pad = 36;
+    // Fill the wide band: stretch sideways up to 1.8x, never squash.
+    const fx = (W - 2 * pad) / Math.max(1, x1 - x0), fy = (H - 2 * pad) / Math.max(1, y1 - y0);
+    const sy = Math.min(fx, fy, 3), sx = Math.min(fx, sy * 1.8);
+    const tx = W / 2 - ((x0 + x1) / 2) * sx, ty = H / 2 - ((y0 + y1) / 2) * sy;
+    const t = snap ? 1 : 0.15;
+    view.sx += (sx - view.sx) * t; view.sy += (sy - view.sy) * t; view.x += (tx - view.x) * t; view.y += (ty - view.y) * t;
+  }
+  const px = (n) => n.x * view.sx + view.x, py = (n) => n.y * view.sy + view.y;
+
+  function draw() {
+    if (!W) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    const lit = (i) => hover < 0 || i === hover || near[hover].has(i);
+    ctx.lineWidth = 1;
+    for (const [i, j] of E) {
+      const on = hover >= 0 && (i === hover || j === hover);
+      ctx.globalAlpha = on ? 0.8 : hover >= 0 ? 0.05 : 0.2;
+      ctx.strokeStyle = on ? colors[N[hover].group] : edgeColor;
+      ctx.beginPath(); ctx.moveTo(px(N[i]), py(N[i])); ctx.lineTo(px(N[j]), py(N[j])); ctx.stroke();
+    }
+    N.forEach((n, i) => {
+      const c = colors[n.group], glow = i === hover || (hover < 0 && labelled.has(i));
+      ctx.globalAlpha = lit(i) ? 1 : 0.15;
+      ctx.shadowColor = c; ctx.shadowBlur = glow ? 14 : 0;
+      ctx.fillStyle = c;
+      ctx.beginPath(); ctx.arc(px(n), py(n), n.r * (i === hover ? 1.5 : 1), 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.shadowBlur = 0;
+    ctx.globalAlpha = 1;
+    ctx.font = `11px ${mono}`;
+    ctx.textBaseline = "middle";
+    const show = hover >= 0 ? [hover, ...[...near[hover]].sort((a, b) => N[b].deg - N[a].deg).slice(0, 6)] : [...labelled];
+    const placed = [];
+    for (const i of show) {
+      const n = N[i], label = n.name.length > 28 ? n.name.slice(0, 27) + "…" : n.name;
+      const w = ctx.measureText(label).width;
+      const x = Math.min(px(n) + n.r + 6, W - w - 6), y = py(n);
+      const box = [x - 2, y - 8, x + w + 2, y + 8];
+      if (i !== hover && placed.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1])) continue;
+      placed.push(box);
+      ctx.lineWidth = 4; ctx.strokeStyle = bg; ctx.lineJoin = "round";
+      ctx.strokeText(label, x, y);
+      ctx.fillStyle = i === hover ? strongColor : labelColor;
+      ctx.fillText(label, x, y);
+    }
+    ctx.globalAlpha = 1;
+  }
+  function frame() {
+    if (!canvas.isConnected) { ro.disconnect(); running = false; return; }
+    for (let s = 0; s < 2; s++) tick();
+    fit(false); draw();
+    if (alpha > 0.004) requestAnimationFrame(frame);
+    else { running = false; fit(true); draw(); for (const n of N) cache[n.path] = { x: n.x, y: n.y }; }
+  }
+  function start() {
+    if (reduce) { while (alpha > 0.004) tick(); fit(true); draw(); for (const n of N) cache[n.path] = { x: n.x, y: n.y }; return; }
+    if (!running) { running = true; requestAnimationFrame(frame); }
+  }
+  function resize() {
+    dpr = window.devicePixelRatio || 1; W = wrap.clientWidth; H = wrap.clientHeight;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    canvas.style.width = `${W}px`; canvas.style.height = `${H}px`;
+    fit(true); draw();
+  }
+  const ro = new ResizeObserver(() => { resize(); start(); });
+  ro.observe(wrap);
+  const pick = (e) => {
+    const r = canvas.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+    let best = -1, bd = 14 * 14;
+    N.forEach((n, i) => { const d = (px(n) - mx) ** 2 + (py(n) - my) ** 2; if (d < bd) { bd = d; best = i; } });
+    return best;
+  };
+  canvas.onmousemove = (e) => { const h = pick(e); if (h !== hover) { hover = h; canvas.style.cursor = h >= 0 ? "pointer" : "default"; draw(); } };
+  canvas.onmouseleave = () => { hover = -1; draw(); };
+  canvas.onclick = (e) => { const h = pick(e); if (h >= 0) opt.onOpen(N[h].path); };
+
+  const legend = host.createDiv({ cls: "home-legend" });
+  opt.groups.forEach((g, gi) => {
+    const count = N.filter((n) => n.group === gi).length;
+    if (!count) return;
+    const item = legend.createSpan({ cls: "home-legend-item" });
+    item.createSpan({ cls: "home-legend-dot" }).style.background = colors[gi];
+    item.appendText(`${g.name} ${count}`);
+  });
+  return legend;
+}
+// </graph-fn>
+
+function graphData() {
+  const ok = (p) => p.endsWith(".md") && !p.startsWith("Templates/") && p !== dv.current().file.path;
+  const degree = {}, seen = new Set(), edges = [];
+  for (const [s, targets] of Object.entries(app.metadataCache.resolvedLinks)) {
+    if (!ok(s)) continue;
+    for (const t of Object.keys(targets)) {
+      const key = s < t ? `${s}\n${t}` : `${t}\n${s}`;
+      if (!ok(t) || t === s || seen.has(key)) continue;
+      seen.add(key); edges.push([s, t]);
+      degree[s] = (degree[s] ?? 0) + 1; degree[t] = (degree[t] ?? 0) + 1;
+    }
+  }
+  const keep = new Set(Object.keys(degree).sort((a, b) => degree[b] - degree[a]).slice(0, GRAPH.maxNodes));
+  const nodes = [...keep].map((path) => ({
+    path, deg: degree[path], name: path.split("/").pop().replace(/\.md$/, ""),
+    group: graphGroups.findIndex((g) => g.test(path)),
+  }));
+  return { nodes, edges: edges.filter(([s, t]) => keep.has(s) && keep.has(t)) };
+}
+
+const gdata = graphData();
+const graphCard = card(root, "Graph", `${gdata.nodes.length} notes · ${gdata.edges.length} links`);
+graphCard.addClass("home-graph-card");
+if (gdata.nodes.length < 3) {
+  el(graphCard, "div", "home-empty", "Your graph fills in as you link notes with [[double brackets]].");
+} else {
+  window.__homeGraphCache ??= {};
+  const legend = drawGraph(graphCard, gdata, { ...GRAPH, groups: graphGroups, cache: window.__homeGraphCache, onOpen: open });
+  const full = el(legend, "button", "home-mini home-legend-open", "Open graph view");
+  full.onclick = () => app.commands.executeCommandById("graph:open");
+}
+
+// ── Layout ──
+const cols = el(root, "div", "home-cols");
+const main = el(cols, "div", "home-main");
+const side = el(cols, "div", "home-side");
 
 // ── Today ──
 async function toggleTask(t, done) {
