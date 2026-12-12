@@ -8,7 +8,7 @@ and also programs side projects. Setup steps for people live in `.github/README.
 
 | Piece | Where | What it does |
 |---|---|---|
-| Device sync | Obsidian Git plugin, config in `.obsidian/plugins/obsidian-git/data.json` | Pull on start; commit + pull (merge) + push every 5 min. Device name set per device in plugin settings |
+| Device sync | Obsidian Git plugin, config in `.obsidian/plugins/obsidian-git/data.json` | Pull on start; commit + pull (merge) + push every 5 min. Device name = the per-device "{{hostname}} placeholder replacement" setting (Commit message section) |
 | Optional headless sync | `.sync/vault-sync.sh`, `.sync/vault-sync.ps1`, `.sync/systemd/`, `.sync/launchd/` | Same cycle when Obsidian is closed; skips if `.git/index.lock` exists |
 | Canvas sync | `.sync/canvas/canvas_sync.py` + `.github/workflows/canvas-sync.yml` | GitHub Action every 3 h. Needs repo secret `CANVAS_TOKEN`; optional Actions variable `CANVAS_EXCLUDE`. Writes `School/Canvas/Courses/*.md` and `School/Canvas/Assignments/<code>/*.md` |
 | Homepage | `Home.md` (one `dataviewjs` block) | Header, quick-action buttons, link graph (canvas), Today tasks, Due soon + Courses from Canvas notes, Projects, Recently edited, TIL, tags |

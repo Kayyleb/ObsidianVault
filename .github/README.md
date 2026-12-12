@@ -45,7 +45,9 @@ gh repo clone Kayyleb/ObsidianVault ~/obsidian-vault
 3. Open Obsidian → **Open folder as vault** → pick `~/obsidian-vault`.
 4. Settings → Community plugins → turn off Restricted mode → Browse → install **Git**
    (by Vinzent / "Obsidian Git") → Enable. It picks up the settings already in this repo.
-5. Settings → Git → Advanced → set **Device name** (e.g. `desktop-win`, `macbook`, `fedora`).
+5. Set this computer's **device name**: in Settings, type `hostname` in the search box and fill in
+   **{{hostname}} placeholder replacement** (Git plugin → Commit message), e.g. `desktop-win`,
+   `macbook`, `fedora`. It's stored per device, so it never syncs.
 6. Command palette (`Ctrl/Cmd+P`) → **Git: Commit-and-sync**. Your whole vault is now on GitHub.
 
 Once it works, you can delete (or archive) the old vault folder.
