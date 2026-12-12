@@ -1,0 +1,8 @@
+{
+  "enabledCssSnippets": [
+    "home",
+    "dashboard-desktop"
+  ],
+  "theme": "moonstone",
+  "accentColor": "#0d732f"
+}

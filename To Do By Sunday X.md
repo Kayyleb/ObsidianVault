@@ -1,0 +1,24 @@
+- Complete Before Sunday:  {10 - 18 - 26}
+	- -----------------------------------------
+	- ~~Senior Project Use Case Assignment~~ 
+	- -----------------------------------------
+	- ~~Web Dev Discussion Post~~
+	- ~~Web Dev Week 2 Exercises~~
+	- Web Dev Week 2 Assignment 
+	- Web Dev Lab Three
+	- -----------------------------------------
+	- Physics Problems
+	- Physics Lab Memo (late but drop in portfolio)
+	- Update portfolio
+	- -----------------------------------------
+- Complete ASAP After Above
+	- Grammars Assignment (due 20th)
+	- Computer Networks Assignment (due 20th)
+
+- To Do By Sunday: {10 - 25 - 26}
+	- ----------------------------------------------
+	- Senior Project (friday)
+	- ----------------------------------------------
+	- ~~Web Dev Lab~~
+	- Web 
+	- ----------------------------------------------

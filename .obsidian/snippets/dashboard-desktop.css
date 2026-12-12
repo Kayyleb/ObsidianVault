@@ -1,0 +1,313 @@
+/* =========================================================
+   Dashboard Desktop styles (reading view)
+   Enable: Settings → Appearance → CSS snippets → dashboard-desktop
+
+   Block types (the word after [! in each callout):
+     [!hero]  banner with ![[image]] inside       full width
+     [!big]   main block, tall, scrolls inside    2/3 width
+     [!side]  small block, scrolls inside         1/3 width (two stack beside a big)
+     [!tile]  tall column: > [!tile] [[Hub]], subtitle, link list   1/4 width
+     [!full] / [!half] / [!card]                  full / half / third width
+   ========================================================= */
+
+/* ========== 1. PAGE: wide, no title/properties/backlinks ========== */
+
+.markdown-preview-view.dashboard-desktop .markdown-preview-sizer,
+.markdown-source-view.mod-cm6.dashboard-desktop .cm-sizer,
+.markdown-source-view.mod-cm6.dashboard-desktop .cm-contentContainer,
+.markdown-source-view.mod-cm6.dashboard-desktop .cm-content {
+  max-width: none !important;
+  width: 100% !important;
+  padding-left: 28px !important;
+  padding-right: 28px !important;
+}
+
+.dashboard-desktop .inline-title,
+.dashboard-desktop .metadata-container,
+.dashboard-desktop .embedded-backlinks {
+  display: none !important;
+}
+
+/* ========== 2. GRID (12 columns) ========== */
+
+.markdown-preview-view.dashboard-desktop .markdown-preview-section {
+  display: grid !important;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+/* Anything that isn't a block takes a full row (Obsidian's spacer, header, footer) */
+.markdown-preview-view.dashboard-desktop .markdown-preview-section > * {
+  min-width: 0;
+  grid-column: 1 / -1;
+}
+
+/* Callouts sit inside a wrapper div; size the wrapper */
+.dashboard-desktop .markdown-preview-section > div:has(> .callout) {
+  display: flex;
+}
+.dashboard-desktop .markdown-preview-section > div:has(> .callout) > .callout {
+  flex: 1;
+}
+
+.dashboard-desktop .markdown-preview-section > div:has(> .callout[data-callout="big"])  { grid-column: span 8; grid-row: span 2; }
+.dashboard-desktop .markdown-preview-section > div:has(> .callout[data-callout="side"]) { grid-column: span 4; }
+.dashboard-desktop .markdown-preview-section > div:has(> .callout[data-callout="tile"]) { grid-column: span 3; }
+.dashboard-desktop .markdown-preview-section > div:has(> .callout[data-callout="half"]) { grid-column: span 6; }
+.dashboard-desktop .markdown-preview-section > div:has(> .callout[data-callout="card"]) { grid-column: span 4; }
+
+/* ========== 3. BANNER ========== */
+
+/* Banner keeps its shape as the window resizes: 5:1, a bit taller than a
+   YouTube channel banner (~6.2:1). Change the ratio to make it taller/shorter. */
+.dashboard-desktop .markdown-preview-section > div:has(> .callout[data-callout="hero"]) {
+  display: block;
+}
+
+.dashboard-desktop .callout[data-callout="hero"] {
+  aspect-ratio: 5 / 1;
+  min-height: 200px;
+  max-height: 420px;
+  border-radius: 16px;
+  border: none;
+  padding: 32px 44px;
+  margin: 0;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+  overflow: hidden;
+  /* Fallback if no image is embedded */
+  background: linear-gradient(135deg, #4c6ef5 0%, #7048e8 100%);
+}
+
+/* The image comes from ![[header-bg.jpg]] in the note (CSS snippets can't
+   load vault files with url()), stretched behind the text. */
+.dashboard-desktop .callout[data-callout="hero"] .callout-content p:has(.image-embed) {
+  margin: 0;
+}
+
+.dashboard-desktop .callout[data-callout="hero"] .image-embed {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.dashboard-desktop .callout[data-callout="hero"] .image-embed img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 0;
+}
+
+/* Dark gradient so the text stays readable */
+.dashboard-desktop .callout[data-callout="hero"]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.15) 60%, transparent 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.dashboard-desktop .callout[data-callout="hero"] .callout-icon {
+  display: none;
+}
+
+.dashboard-desktop .callout[data-callout="hero"] .callout-title {
+  padding: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.dashboard-desktop .callout[data-callout="hero"] .callout-title-inner {
+  font-size: 40px;
+  font-weight: 700;
+  color: white;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.dashboard-desktop .callout[data-callout="hero"] .callout-content {
+  padding: 4px 0 0;
+  color: rgba(255,255,255,0.9);
+  font-size: 14px;
+  position: static; /* lets the image fill the whole banner */
+  text-shadow: 0 1px 6px rgba(0,0,0,0.5);
+}
+
+.dashboard-desktop .callout[data-callout="hero"] .callout-content p {
+  margin: 0;
+}
+
+.dashboard-desktop .callout[data-callout="hero"] .callout-content p:not(:has(.image-embed)) {
+  position: relative;
+  z-index: 2;
+}
+
+/* ========== 4. BLOCKS ========== */
+
+.dashboard-desktop .callout:is([data-callout="big"], [data-callout="side"], [data-callout="tile"],
+                               [data-callout="full"], [data-callout="half"], [data-callout="card"]) {
+  border-radius: 14px;
+  border: none;
+  background: var(--background-secondary);
+  padding: 20px 24px;
+  margin: 0;
+  min-width: 0;
+}
+
+.dashboard-desktop .callout:is([data-callout="big"], [data-callout="side"], [data-callout="tile"],
+                               [data-callout="full"], [data-callout="half"], [data-callout="card"]) .callout-icon {
+  display: none;
+}
+
+.dashboard-desktop .callout:is([data-callout="big"], [data-callout="side"],
+                               [data-callout="full"], [data-callout="half"], [data-callout="card"]) .callout-title {
+  padding: 0 0 10px;
+}
+
+.dashboard-desktop .callout:is([data-callout="big"], [data-callout="side"],
+                               [data-callout="full"], [data-callout="half"], [data-callout="card"]) .callout-title-inner {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.dashboard-desktop .callout .callout-content {
+  padding: 0;
+  font-size: 14px;
+}
+
+.dashboard-desktop .callout .callout-content ul {
+  margin: 2px 0;
+  padding-left: 18px;
+}
+
+/* Big and side blocks have a fixed height and scroll inside, so the page doesn't */
+.dashboard-desktop .callout[data-callout="big"]  { height: 340px; }
+.dashboard-desktop .callout[data-callout="side"] { height: 162px; } /* two sides + gap = one big */
+
+.dashboard-desktop .callout:is([data-callout="big"], [data-callout="side"]) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.dashboard-desktop .callout:is([data-callout="big"], [data-callout="side"]) .callout-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.dashboard-desktop .callout[data-callout="big"] .callout-content {
+  font-size: 15px;
+}
+
+/* ========== 5. TILES (tall columns: big title link + a short list) ========== */
+
+.dashboard-desktop .callout[data-callout="tile"] {
+  position: relative;
+  height: 260px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  overflow: hidden;
+  transition: background 120ms ease, transform 120ms ease;
+}
+
+.dashboard-desktop .callout[data-callout="tile"]:hover {
+  background: var(--background-modifier-hover);
+  transform: translateY(-2px);
+}
+
+.dashboard-desktop .callout[data-callout="tile"] .callout-title {
+  padding: 0;
+}
+
+.dashboard-desktop .callout[data-callout="tile"] .callout-title-inner {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.dashboard-desktop .callout[data-callout="tile"] .callout-title-inner a {
+  color: var(--text-normal);
+  text-decoration: none;
+}
+
+.dashboard-desktop .callout[data-callout="tile"] .callout-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin-top: 2px;
+}
+
+/* First line under the title: muted subtitle */
+.dashboard-desktop .callout[data-callout="tile"] .callout-content > p:first-child {
+  margin: 0 0 14px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* Link list: roomy rows with a thin divider */
+.dashboard-desktop .callout[data-callout="tile"] .callout-content ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.dashboard-desktop .callout[data-callout="tile"] .callout-content li {
+  padding: 7px 0;
+  border-top: 1px solid var(--background-modifier-border);
+  font-size: 14px;
+}
+
+.dashboard-desktop .callout[data-callout="tile"] .callout-content li::before,
+.dashboard-desktop .callout[data-callout="tile"] .callout-content .list-bullet {
+  display: none;
+}
+
+/* ========== 6. TABLES ========== */
+
+.dashboard-desktop .callout table,
+.dashboard-desktop .callout .dataview.table-view-table {
+  font-size: 13px;
+  width: 100%;
+}
+
+.dashboard-desktop .callout th {
+  font-weight: 500;
+  color: var(--text-muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ========== 7. NARROW WINDOWS: one column, natural heights ========== */
+
+@media (max-width: 900px) {
+  .dashboard-desktop .markdown-preview-section > * {
+    grid-column: 1 / -1 !important;
+    grid-row: auto !important;
+  }
+  .dashboard-desktop .callout:is([data-callout="big"], [data-callout="side"]) {
+    height: auto;
+    max-height: 360px;
+  }
+  .dashboard-desktop .callout[data-callout="hero"] {
+    min-height: 150px;
+    padding: 20px 26px;
+  }
+  .dashboard-desktop .callout[data-callout="hero"] .callout-title-inner {
+    font-size: 28px;
+  }
+}
