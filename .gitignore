@@ -1,0 +1,29 @@
+# --- Obsidian per-device state (changes constantly, causes conflicts) ---
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/workspaces.json
+.obsidian/cache
+.obsidian/graph.json
+
+# Trash folder (Settings > Files & Links > "Move to Obsidian trash")
+.trash/
+
+# Obsidian Git plugin's own local state
+.obsidian/plugins/obsidian-git/.git-*
+
+# --- OS junk ---
+.DS_Store
+._*
+Thumbs.db
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# --- Editor / temp files ---
+*.tmp
+*.swp
+*~
+.~lock.*
+
+# Sync-script logs
+.sync/*.log

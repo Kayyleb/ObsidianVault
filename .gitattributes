@@ -1,0 +1,20 @@
+# Store text with LF everywhere so Windows, macOS and Linux never fight over line endings.
+* text=auto eol=lf
+
+# Windows-only scripts keep CRLF
+*.ps1 text eol=crlf
+
+# Attachments are binary: never diff or line-ending convert them
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.webp binary
+*.bmp  binary
+*.svg  text
+*.pdf  binary
+*.mp3  binary
+*.mp4  binary
+*.webm binary
+*.m4a  binary
+*.zip  binary

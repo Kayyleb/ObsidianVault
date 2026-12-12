@@ -1,0 +1,9 @@
+[Unit]
+Description=Sync Obsidian vault with GitHub
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# Edit this path if your vault is not at ~/obsidian-vault
+ExecStart=/usr/bin/env bash %h/obsidian-vault/.sync/vault-sync.sh %h/obsidian-vault

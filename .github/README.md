@@ -1,0 +1,118 @@
+# Obsidian vault, synced through GitHub
+
+This repo **is** the vault. Every computer clones it, opens the folder in Obsidian, and the
+**Obsidian Git** plugin keeps it in sync automatically:
+
+- pulls when Obsidian starts
+- commits + pulls + pushes every 5 minutes
+- pulls every 5 minutes
+- commit messages include the device name, so you can see where every edit came from
+
+An optional background timer (`.sync/`) can also sync when Obsidian is closed.
+
+> This file lives in `.github/` so GitHub shows it but Obsidian doesn't list it as a note.
+
+---
+
+## 1. Install git + GitHub CLI (each computer, once)
+
+| OS | Command |
+|---|---|
+| Windows | `winget install Git.Git GitHub.cli` (then reopen the terminal) |
+| macOS | `brew install git gh` |
+| Fedora | `sudo dnf install git gh` |
+| Debian | `sudo apt install git gh` |
+
+Then sign git in to GitHub (same on every OS):
+
+```sh
+gh auth login        # GitHub.com → HTTPS → login with browser
+gh auth setup-git    # lets git (and the Obsidian plugin) push without asking
+git config --global user.name  "Your Name"
+git config --global user.email "you@example.com"
+```
+
+## 2. First computer: move the vault in
+
+```sh
+gh repo clone Kayyleb/ObsidianVault ~/obsidian-vault
+```
+
+1. Close Obsidian.
+2. Copy **everything** from your old vault folder into `~/obsidian-vault`, including the hidden
+   `.obsidian` folder (turn on "show hidden files" if you can't see it). Don't overwrite
+   `.obsidian/plugins/obsidian-git/data.json` if asked; that's the sync config.
+3. Open Obsidian → **Open folder as vault** → pick `~/obsidian-vault`.
+4. Settings → Community plugins → turn off Restricted mode → Browse → install **Git**
+   (by Vinzent / "Obsidian Git") → Enable. It picks up the settings already in this repo.
+5. Settings → Git → Advanced → set **Device name** (e.g. `desktop-win`, `macbook`, `fedora`).
+6. Command palette (`Ctrl/Cmd+P`) → **Git: Commit-and-sync**. Your whole vault is now on GitHub.
+
+Once it works, you can delete (or archive) the old vault folder.
+
+## 3. Every other computer
+
+```sh
+gh repo clone Kayyleb/ObsidianVault ~/obsidian-vault
+```
+
+Open the folder as a vault in Obsidian, turn off Restricted mode when it asks (the Git plugin
+comes down with the repo, so there's nothing to install), and set a **Device name** (step 5 above).
+Done.
+
+**Linux note:** use the `.rpm`/`.deb` or AppImage build of Obsidian. The Flatpak build is
+sandboxed and often can't find the system `git` or your GitHub login.
+
+## 4. Optional: sync even when Obsidian is closed
+
+Useful if you edit notes with other apps, or want a machine to keep pulling in the background.
+The script skips a run if the plugin is mid-sync, so both can be on at once.
+
+**Fedora / Debian (systemd):**
+```sh
+chmod +x ~/obsidian-vault/.sync/vault-sync.sh
+mkdir -p ~/.config/systemd/user
+cp ~/obsidian-vault/.sync/systemd/vault-sync.* ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user enable --now vault-sync.timer
+journalctl --user -u vault-sync -f     # watch it run
+```
+
+**macOS (launchd):** replace `YOUR_USER` in the plist, then:
+```sh
+chmod +x ~/obsidian-vault/.sync/vault-sync.sh
+cp ~/obsidian-vault/.sync/launchd/com.obsidian.vault-sync.plist ~/Library/LaunchAgents/
+launchctl load ~/Library/LaunchAgents/com.obsidian.vault-sync.plist
+```
+
+**Windows (Task Scheduler)**, in PowerShell:
+```powershell
+schtasks /Create /SC MINUTE /MO 5 /TN "Obsidian Vault Sync" /TR "powershell -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File $HOME\obsidian-vault\.sync\vault-sync.ps1"
+```
+
+## 5. If two devices edit the same note
+
+Usually git merges it on its own. If both changed the **same lines**, you'll get a conflict notice:
+
+1. Open the note. Look for the blocks between `<<<<<<<` and `>>>>>>>`.
+2. Keep the text you want, delete the markers.
+3. Run **Git: Commit-and-sync**.
+
+To avoid most conflicts: let a device finish syncing (status bar) before you close it, and give a
+newly opened device a few seconds to pull before typing.
+
+## What is and isn't synced
+
+| Synced | Not synced (per device) |
+|---|---|
+| Notes, images, attachments | Open tabs / pane layout (`workspace.json`) |
+| Themes, plugins, hotkeys, settings | Graph view layout, cache |
+| Obsidian Git config | `.trash/`, OS junk files |
+
+GitHub rejects single files over 100 MB, so keep big videos or PDFs out of the vault.
+
+## iOS (if you ever want it)
+
+The Git plugin is unreliable on iPhone/iPad. The usual route is the **Working Copy** app: clone
+this repo there, link the folder to Obsidian, and use Shortcuts automations to pull when Obsidian
+opens and push when it closes.
