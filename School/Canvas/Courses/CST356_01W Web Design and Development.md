@@ -6,18 +6,15 @@ code: "CST356_01W (FA 2026)"
 name: "CST356_01W: Web Design and Development"
 url: "https://oit.instructure.com/courses/31758"
 assignments_total: 28
-assignments_done: 26
-progress: 93
+assignments_done: 28
+progress: 100
 ---
 # CST356_01W: Web Design and Development
 
-[Open in Canvas](https://oit.instructure.com/courses/31758) · 26/28 assignments done
+[Open in Canvas](https://oit.instructure.com/courses/31758) · 28/28 assignments done
 
 ## To do
-| Due | Assignment | Points |
-|---|---|---|
-| Thu Dec 3, 11:59 PM | [[School/Canvas/Assignments/CST356_01W (FA 2026)/Week 7 8 Assignment Building and Using a Web-Based API\|Week 7 8 Assignment Building and Using a Web-Based API]] | 20 |
-| Fri Dec 11, 11:59 PM | [[School/Canvas/Assignments/CST356_01W (FA 2026)/Week 9 10 Assignment\|Week 9 10 Assignment]] | 20 |
+_None_
 
 ## Done
 | Due | Assignment | Points |
@@ -48,6 +45,8 @@ progress: 93
 | Thu Nov 19, 11:59 PM | [[School/Canvas/Assignments/CST356_01W (FA 2026)/Lab 7 Animemory\|Lab 7 Animemory]] | 10 |
 | Sun Nov 22, 11:59 PM | [[School/Canvas/Assignments/CST356_01W (FA 2026)/Assignment 4 Finishing Animemory\|Assignment 4 Finishing Animemory]] | 10 |
 | Wed Nov 25, 11:59 PM | [[School/Canvas/Assignments/CST356_01W (FA 2026)/Discussion 7\|Discussion 7]] | 5 |
+| Thu Dec 3, 11:59 PM | [[School/Canvas/Assignments/CST356_01W (FA 2026)/Week 7 8 Assignment Building and Using a Web-Based API\|Week 7 8 Assignment Building and Using a Web-Based API]] | 20 |
+| Fri Dec 11, 11:59 PM | [[School/Canvas/Assignments/CST356_01W (FA 2026)/Week 9 10 Assignment\|Week 9 10 Assignment]] | 20 |
 
 > [!note] Synced from Canvas
 > This note is rewritten by the Canvas sync. Link your lecture notes to it with `course: "[[CST356_01W Web Design and Development]]"`.
