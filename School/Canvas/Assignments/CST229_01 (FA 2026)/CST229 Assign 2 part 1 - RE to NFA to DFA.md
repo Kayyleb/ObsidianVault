@@ -10,12 +10,12 @@ submitted: true
 submittable: true
 missing: false
 late: false
-score: 
+score: 15
 url: "https://oit.instructure.com/courses/31698/assignments/519942"
 ---
 # CST229 Assign 2 part 1 - RE to NFA to DFA
 
-**Course:** [[CST229_01 Introduction to Grammars]] · **Due:** Tue Nov 3, 11:59 PM · **Status:** Submitted
+**Course:** [[CST229_01 Introduction to Grammars]] · **Due:** Tue Nov 3, 11:59 PM · **Status:** Submitted · 15/15
 
 [Open in Canvas](https://oit.instructure.com/courses/31698/assignments/519942)
 

@@ -10,12 +10,12 @@ submitted: true
 submittable: true
 missing: false
 late: false
-score: 
+score: 5
 url: "https://oit.instructure.com/courses/31758/assignments/517904"
 ---
 # Discussion 7
 
-**Course:** [[CST356_01W Web Design and Development]] · **Due:** Wed Nov 25, 11:59 PM · **Status:** Submitted
+**Course:** [[CST356_01W Web Design and Development]] · **Due:** Wed Nov 25, 11:59 PM · **Status:** Submitted · 5/5
 
 [Open in Canvas](https://oit.instructure.com/courses/31758/assignments/517904)
 

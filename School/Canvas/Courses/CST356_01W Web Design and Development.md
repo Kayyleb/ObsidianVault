@@ -6,18 +6,16 @@ code: "CST356_01W (FA 2026)"
 name: "CST356_01W: Web Design and Development"
 url: "https://oit.instructure.com/courses/31758"
 assignments_total: 28
-assignments_done: 24
-progress: 86
+assignments_done: 26
+progress: 93
 ---
 # CST356_01W: Web Design and Development
 
-[Open in Canvas](https://oit.instructure.com/courses/31758) · 24/28 assignments done
+[Open in Canvas](https://oit.instructure.com/courses/31758) · 26/28 assignments done
 
 ## To do
 | Due | Assignment | Points |
 |---|---|---|
-| Wed Nov 18, 11:59 PM | [[School/Canvas/Assignments/CST356_01W (FA 2026)/Week 6 Exercises\|Week 6 Exercises]] | 20 |
-| Sun Nov 22, 11:59 PM | [[School/Canvas/Assignments/CST356_01W (FA 2026)/Assignment 4 Finishing Animemory\|Assignment 4 Finishing Animemory]] | 10 |
 | Thu Dec 3, 11:59 PM | [[School/Canvas/Assignments/CST356_01W (FA 2026)/Week 7 8 Assignment Building and Using a Web-Based API\|Week 7 8 Assignment Building and Using a Web-Based API]] | 20 |
 | Fri Dec 11, 11:59 PM | [[School/Canvas/Assignments/CST356_01W (FA 2026)/Week 9 10 Assignment\|Week 9 10 Assignment]] | 20 |
 
@@ -46,7 +44,9 @@ progress: 86
 | Thu Nov 12, 11:59 PM | [[School/Canvas/Assignments/CST356_01W (FA 2026)/Lab 6 Web-based Calculator with JavaScript\|Lab 6 Web-based Calculator with JavaScript]] | 10 |
 | Sun Nov 15, 11:59 PM | [[School/Canvas/Assignments/CST356_01W (FA 2026)/Discussion 6\|Discussion 6]] | 5 |
 | Wed Nov 18, 11:59 PM | [[School/Canvas/Assignments/CST356_01W (FA 2026)/Midterm Exam\|Midterm Exam]] | 36 |
+| Wed Nov 18, 11:59 PM | [[School/Canvas/Assignments/CST356_01W (FA 2026)/Week 6 Exercises\|Week 6 Exercises]] | 20 |
 | Thu Nov 19, 11:59 PM | [[School/Canvas/Assignments/CST356_01W (FA 2026)/Lab 7 Animemory\|Lab 7 Animemory]] | 10 |
+| Sun Nov 22, 11:59 PM | [[School/Canvas/Assignments/CST356_01W (FA 2026)/Assignment 4 Finishing Animemory\|Assignment 4 Finishing Animemory]] | 10 |
 | Wed Nov 25, 11:59 PM | [[School/Canvas/Assignments/CST356_01W (FA 2026)/Discussion 7\|Discussion 7]] | 5 |
 
 > [!note] Synced from Canvas
