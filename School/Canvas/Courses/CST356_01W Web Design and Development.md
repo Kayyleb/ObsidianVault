@@ -5,16 +5,18 @@ course_id: 31758
 code: "CST356_01W (FA 2026)"
 name: "CST356_01W: Web Design and Development"
 url: "https://oit.instructure.com/courses/31758"
-assignments_total: 28
+assignments_total: 29
 assignments_done: 28
-progress: 100
+progress: 97
 ---
 # CST356_01W: Web Design and Development
 
-[Open in Canvas](https://oit.instructure.com/courses/31758) · 28/28 assignments done
+[Open in Canvas](https://oit.instructure.com/courses/31758) · 28/29 assignments done
 
 ## To do
-_None_
+| Due | Assignment | Points |
+|---|---|---|
+| Thu Dec 17, 11:59 PM | [[School/Canvas/Assignments/CST356_01W (FA 2026)/Final Exam\|Final Exam]] | 34 |
 
 ## Done
 | Due | Assignment | Points |
