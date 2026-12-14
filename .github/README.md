@@ -140,7 +140,30 @@ Notes:
 - Old courses drop off by themselves when their term ends.
 - If a run fails with "401", the token expired or was deleted: make a new one and update the secret.
 
-## 7. If two devices edit the same note
+## 7. GitHub projects sync
+
+A second Action (`.github/workflows/projects-sync.yml`) runs every 6 hours and adds GitHub activity to
+the notes in `Projects/`: language, last push, open issues, last commit message and an 8-week
+commit chart. It only writes `gh_*` lines (and `repo:` when missing) at the top of each note.
+
+- A note is linked through its `repo:` line, or automatically when its name matches one of your
+  repos ("Workout Tracker" ↔ `workout-tracker`).
+- A repo of yours pushed in the last 30 days with no note gets a new note from `Templates/Project.md`.
+  To skip repos, add an Actions variable `PROJECTS_EXCLUDE` (comma-separated names); to stop
+  creating notes, set `PROJECTS_NEW_DAYS` to `0`.
+- Active projects with no push in 14 days show as **Quiet**. A `status:` you set yourself
+  (paused, planning, done) always wins.
+
+Without a token it sees public repos only. For private repos:
+
+1. GitHub → Settings → Developer settings → Fine-grained tokens → **Generate new token**.
+   Repository access: **All repositories**. Permissions: **Contents: Read-only**,
+   **Issues: Read-only**, **Pull requests: Read-only** (Metadata is added automatically).
+2. This repo → Settings → Secrets and variables → Actions → **New repository secret**:
+   name `GH_PROJECTS_TOKEN`, paste the token.
+3. Actions tab → **Projects sync** → **Run workflow**.
+
+## 8. If two devices edit the same note
 
 Usually git merges it on its own. If both changed the **same lines**, you'll get a conflict notice:
 
