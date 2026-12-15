@@ -10,12 +10,12 @@ submitted: true
 submittable: true
 missing: false
 late: false
-score: 
+score: 100
 url: "https://oit.instructure.com/courses/31786/assignments/522879"
 ---
 # Assignment (4) on Lectures (13-18)
 
-**Course:** [[CST415_01 Computer Networks]] · **Due:** Thu Nov 19, 11:59 PM · **Status:** Submitted
+**Course:** [[CST415_01 Computer Networks]] · **Due:** Thu Nov 19, 11:59 PM · **Status:** Submitted · 100/100
 
 [Open in Canvas](https://oit.instructure.com/courses/31786/assignments/522879)
 

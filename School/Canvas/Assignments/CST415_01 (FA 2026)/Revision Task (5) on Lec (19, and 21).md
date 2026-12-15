@@ -6,16 +6,16 @@ course_code: "CST415_01 (FA 2026)"
 title: "Revision Task (5) on Lec (19, and 21)"
 due: 
 points: 20
-submitted: false
+submitted: true
 submittable: false
 missing: false
 late: false
-score: 
+score: 0
 url: "https://oit.instructure.com/courses/31786/assignments/524243"
 ---
 # Revision Task (5) on Lec (19, and 21)
 
-**Course:** [[CST415_01 Computer Networks]] · **Due:** No due date · **Status:** Not submitted
+**Course:** [[CST415_01 Computer Networks]] · **Due:** No due date · **Status:** Submitted · 0/20
 
 [Open in Canvas](https://oit.instructure.com/courses/31786/assignments/524243)
 
