@@ -12,7 +12,7 @@ and also programs side projects. Setup steps for people live in `.github/README.
 | Optional headless sync | `.sync/vault-sync.sh`, `.sync/vault-sync.ps1`, `.sync/systemd/`, `.sync/launchd/` | Same cycle when Obsidian is closed; skips if `.git/index.lock` exists |
 | Canvas sync | `.sync/canvas/canvas_sync.py` + `.github/workflows/canvas-sync.yml` | GitHub Action every 3 h. Needs repo secret `CANVAS_TOKEN`; optional Actions variable `CANVAS_EXCLUDE`. Writes `School/Canvas/Courses/*.md` and `School/Canvas/Assignments/<code>/*.md` |
 | Projects sync | `.sync/github/projects_sync.py` + `.github/workflows/projects-sync.yml` | Action every 6 h. Writes only `gh_*` frontmatter (and `repo:` if missing) in `Projects/*.md`; creates notes for repos pushed in the last 30 days. Secret `GH_PROJECTS_TOKEN` (fine-grained, read-only) for private repos; variables `PROJECTS_EXCLUDE`, `PROJECTS_NEW_DAYS` |
-| Homepage | `Home.md` (one `dataviewjs` block) | Header, quick-action buttons, link graph (canvas), Today tasks, Due soon + Courses from Canvas notes, Projects, Recently edited, TIL, tags |
+| Homepage | `Home.md` (one `dataviewjs` block) | Header, quick-action buttons, link graph (canvas), Today tasks, Due soon + Courses from Canvas notes, Projects, AI usage, Recently edited, TIL, tags |
 | Homepage styles | `.obsidian/snippets/home.css` | Palette block at the top (Pine and rust: forest green `#4e9a5e` dark / `#2f7a43` light, rust second colour), light + dark. Also tints all of Obsidian green |
 | Templates | `Templates/` (Lecture, Project, TIL, Daily) | Used by homepage buttons; placeholders `{{title}}`, `{{date}}`, `{{course}}` |
 
@@ -30,6 +30,9 @@ snippet must be enabled in Appearance.
   `status: active | paused | planning | done | archived`. Don't hand-edit `gh_*` fields; the sync owns them.
 - Today tasks: unfinished tasks with `📅 YYYY-MM-DD` on or before today, plus all tasks in today's
   daily note (`Daily/YYYY-MM-DD.md`, or the core Daily notes plugin's folder/format if enabled).
+- AI usage card: reads the LLM Usage Monitor's `usage-cache.json` from the local OS app-data folder
+  (desktop only, via Node `fs`). Never copy those figures into vault files: the vault is pushed to GitHub,
+  and the monitor is a confidential Harmonee project. Thresholds are in `USAGE` in `Home.md`.
 - Graph colour groups and sizes: `GRAPH` and `graphGroups` near the top of `Home.md`; colours come
   from `--home-g-*` variables in `home.css`.
 

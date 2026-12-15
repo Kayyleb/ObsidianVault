@@ -116,6 +116,7 @@ How it finds things:
 | Projects | Notes in `Projects/` with `status: active`, `paused`, `done` or `archived` (archived ones are hidden) |
 | Today I learned | The newest note in `TIL/` |
 | Inbox | Notes in `Inbox/` |
+| AI usage | The LLM Usage Monitor's cache file on the computer you're on (`~/Library/Application Support/ClaudeCodeUsageMonitor` on macOS, `%APPDATA%\ClaudeCodeUsageMonitor` on Windows, `~/.config/ClaudeCodeUsageMonitor` on Linux). Read live every minute and never saved into the vault. Not shown on phones |
 | Graph | Links between your notes, coloured by folder. Hover a note to light up its links, click to open it. Change the colours, height and note limit in the `GRAPH` and `graphGroups` lines near the top of `Home.md` |
 
 The buttons create notes from `Templates/` (Lecture, Project, TIL, Daily). Edit those templates freely.
