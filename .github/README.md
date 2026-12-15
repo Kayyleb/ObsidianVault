@@ -80,7 +80,9 @@ systemctl --user enable --now vault-sync.timer
 journalctl --user -u vault-sync -f     # watch it run
 ```
 
-**macOS (launchd):** replace `YOUR_USER` in the plist, then:
+**macOS (launchd):** keep the vault outside `~/Documents`, `~/Desktop` and `~/Downloads`. macOS
+privacy protection blocks background jobs from reading those folders, and the log shows
+`Operation not permitted`. `~/obsidian-vault` works. Replace `YOUR_USER` in the plist, then:
 ```sh
 chmod +x ~/obsidian-vault/.sync/vault-sync.sh
 cp ~/obsidian-vault/.sync/launchd/com.obsidian.vault-sync.plist ~/Library/LaunchAgents/
