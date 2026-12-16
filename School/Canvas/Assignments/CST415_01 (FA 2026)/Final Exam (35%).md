@@ -8,14 +8,14 @@ due: 2026-12-15T23:59:59-08:00
 points: 35
 submitted: false
 submittable: true
-missing: false
+missing: true
 late: false
 score: 
 url: "https://oit.instructure.com/courses/31786/assignments/526726"
 ---
 # Final Exam (35%)
 
-**Course:** [[CST415_01 Computer Networks]] · **Due:** Tue Dec 15, 11:59 PM · **Status:** Not submitted
+**Course:** [[CST415_01 Computer Networks]] · **Due:** Tue Dec 15, 11:59 PM · **Status:** Missing
 
 [Open in Canvas](https://oit.instructure.com/courses/31786/assignments/526726)
 

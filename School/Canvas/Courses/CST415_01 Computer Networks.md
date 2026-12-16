@@ -17,8 +17,8 @@ progress: 85
 | Due | Assignment | Points |
 |---|---|---|
 | Tue Dec 15, 11:59 PM | [[School/Canvas/Assignments/CST415_01 (FA 2026)/Final Exam (35%)\|Final Exam (35%)]] | 35 |
-| Tue Dec 15, 11:59 PM | [[School/Canvas/Assignments/CST415_01 (FA 2026)/Final Paper Submission (20%)\|Final Paper Submission (20%)]] | 20 |
 | Tue Dec 15, 11:59 PM | [[School/Canvas/Assignments/CST415_01 (FA 2026)/Final Presentation Submission (15%)\|Final Presentation Submission (15%)]] | 15 |
+| Fri Dec 18, 12:00 PM | [[School/Canvas/Assignments/CST415_01 (FA 2026)/Final Paper Submission (20%)\|Final Paper Submission (20%)]] | 20 |
 | No due date | [[School/Canvas/Assignments/CST415_01 (FA 2026)/CST 415 Final Assessment Poll\|CST 415 Final Assessment Poll]] | 0 |
 
 ## Done
