@@ -6,7 +6,7 @@ course_code: "CST415_01 (FA 2026)"
 title: "Final Paper Submission (20%)"
 due: 2026-12-18T12:00:00-08:00
 points: 20
-submitted: false
+submitted: true
 submittable: true
 missing: false
 late: false
@@ -15,7 +15,7 @@ url: "https://oit.instructure.com/courses/31786/assignments/527121"
 ---
 # Final Paper Submission (20%)
 
-**Course:** [[CST415_01 Computer Networks]] · **Due:** Fri Dec 18, 12:00 PM · **Status:** Not submitted
+**Course:** [[CST415_01 Computer Networks]] · **Due:** Fri Dec 18, 12:00 PM · **Status:** Submitted
 
 [Open in Canvas](https://oit.instructure.com/courses/31786/assignments/527121)
 
