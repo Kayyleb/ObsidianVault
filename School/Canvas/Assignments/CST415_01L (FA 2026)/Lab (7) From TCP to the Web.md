@@ -10,12 +10,12 @@ submitted: true
 submittable: true
 missing: false
 late: false
-score: 
+score: 100
 url: "https://oit.instructure.com/courses/31788/assignments/525313"
 ---
 # Lab (7) From TCP to the Web
 
-**Course:** [[extra networks canvas]] · **Due:** Fri Dec 4, 11:59 PM · **Status:** Submitted
+**Course:** [[extra networks canvas]] · **Due:** Fri Dec 4, 11:59 PM · **Status:** Submitted · 100/100
 
 [Open in Canvas](https://oit.instructure.com/courses/31788/assignments/525313)
 
