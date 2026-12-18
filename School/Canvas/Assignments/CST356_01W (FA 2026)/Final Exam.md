@@ -10,12 +10,12 @@ submitted: true
 submittable: true
 missing: false
 late: false
-score: 12
+score: 28
 url: "https://oit.instructure.com/courses/31758/assignments/527123"
 ---
 # Final Exam
 
-**Course:** [[CST356_01W Web Design and Development]] · **Due:** Fri Dec 18, 11:59 PM · **Status:** Submitted · 12/34
+**Course:** [[CST356_01W Web Design and Development]] · **Due:** Fri Dec 18, 11:59 PM · **Status:** Submitted · 28/34
 
 [Open in Canvas](https://oit.instructure.com/courses/31758/assignments/527123)
 
