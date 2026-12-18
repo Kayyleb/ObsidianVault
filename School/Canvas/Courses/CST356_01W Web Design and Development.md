@@ -47,7 +47,7 @@ _None_
 | Wed Nov 25, 11:59 PM | [[School/Canvas/Assignments/CST356_01W (FA 2026)/Discussion 7\|Discussion 7]] | 5 |
 | Thu Dec 3, 11:59 PM | [[School/Canvas/Assignments/CST356_01W (FA 2026)/Week 7 8 Assignment Building and Using a Web-Based API\|Week 7 8 Assignment Building and Using a Web-Based API]] | 20 |
 | Fri Dec 11, 11:59 PM | [[School/Canvas/Assignments/CST356_01W (FA 2026)/Week 9 10 Assignment\|Week 9 10 Assignment]] | 20 |
-| Thu Dec 17, 11:59 PM | [[School/Canvas/Assignments/CST356_01W (FA 2026)/Final Exam\|Final Exam]] | 34 |
+| Fri Dec 18, 11:59 PM | [[School/Canvas/Assignments/CST356_01W (FA 2026)/Final Exam\|Final Exam]] | 34 |
 
 > [!note] Synced from Canvas
 > This note is rewritten by the Canvas sync. Link your lecture notes to it with `course: "[[CST356_01W Web Design and Development]]"`.
