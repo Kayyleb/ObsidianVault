@@ -4,18 +4,18 @@ canvas-sync: true
 course: "[[CST415_01 Computer Networks]]"
 course_code: "CST415_01 (FA 2026)"
 title: "Final Presentation Submission (15%)"
-due: 2026-12-15T23:59:59-08:00
+due: 2026-12-18T23:59:59-08:00
 points: 15
 submitted: false
 submittable: true
-missing: true
+missing: false
 late: false
 score: 
 url: "https://oit.instructure.com/courses/31786/assignments/527120"
 ---
 # Final Presentation Submission (15%)
 
-**Course:** [[CST415_01 Computer Networks]] · **Due:** Tue Dec 15, 11:59 PM · **Status:** Missing
+**Course:** [[CST415_01 Computer Networks]] · **Due:** Fri Dec 18, 11:59 PM · **Status:** Not submitted
 
 [Open in Canvas](https://oit.instructure.com/courses/31786/assignments/527120)
 
