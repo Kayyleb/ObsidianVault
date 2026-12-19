@@ -1,0 +1,46 @@
+name: Projects sync
+
+on:
+  schedule:
+    - cron: "47 */6 * * *"   # every 6 hours
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: projects-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pull repo activity from GitHub
+        env:
+          # A personal token (secret GH_PROJECTS_TOKEN) lets it see private repos; without one, public repos only.
+          GH_TOKEN: ${{ secrets.GH_PROJECTS_TOKEN || github.token }}
+          GH_PERSONAL: ${{ secrets.GH_PROJECTS_TOKEN != '' }}
+          PROJECTS_OWNER: ${{ github.repository_owner }}
+          PROJECTS_EXCLUDE: ${{ vars.PROJECTS_EXCLUDE }}
+          PROJECTS_NEW_DAYS: ${{ vars.PROJECTS_NEW_DAYS }}
+        run: python3 .sync/github/projects_sync.py
+
+      - name: Commit and push changes
+        run: |
+          git config user.name "projects-sync"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A Projects
+          if git diff --cached --quiet; then
+            echo "No project changes."
+            exit 0
+          fi
+          git commit -q -m "projects sync: $(TZ=America/Los_Angeles date '+%Y-%m-%d %H:%M')"
+          for i in 1 2 3; do
+            git pull --rebase -q && git push -q && exit 0
+            sleep 10
+          done
+          exit 1

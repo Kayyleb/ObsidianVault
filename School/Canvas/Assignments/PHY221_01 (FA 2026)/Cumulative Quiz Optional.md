@@ -8,14 +8,14 @@ due: 2026-12-16T23:59:59-08:00
 points: 60
 submitted: false
 submittable: true
-missing: false
+missing: true
 late: false
 score: 
 url: "https://oit.instructure.com/courses/31139/assignments/525366"
 ---
 # Cumulative Quiz [Optional]
 
-**Course:** [[PHY221_01 General Physics w Calculus]] · **Due:** Wed Dec 16, 11:59 PM · **Status:** Not submitted
+**Course:** [[PHY221_01 General Physics w Calculus]] · **Due:** Wed Dec 16, 11:59 PM · **Status:** Missing
 
 [Open in Canvas](https://oit.instructure.com/courses/31139/assignments/525366)
 

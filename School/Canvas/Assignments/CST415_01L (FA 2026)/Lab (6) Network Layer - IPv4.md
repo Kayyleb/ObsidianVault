@@ -10,12 +10,12 @@ submitted: true
 submittable: true
 missing: false
 late: false
-score: 
+score: 100
 url: "https://oit.instructure.com/courses/31788/assignments/523428"
 ---
 # Lab (6) Network Layer - IPv4
 
-**Course:** [[extra networks canvas]] · **Due:** Tue Nov 17, 11:59 PM · **Status:** Submitted
+**Course:** [[extra networks canvas]] · **Due:** Tue Nov 17, 11:59 PM · **Status:** Submitted · 100/100
 
 [Open in Canvas](https://oit.instructure.com/courses/31788/assignments/523428)
 

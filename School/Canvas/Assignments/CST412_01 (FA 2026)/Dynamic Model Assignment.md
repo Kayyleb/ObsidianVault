@@ -10,12 +10,12 @@ submitted: true
 submittable: true
 missing: false
 late: false
-score: 
+score: 100
 url: "https://oit.instructure.com/courses/31770/assignments/512865"
 ---
 # Dynamic Model Assignment
 
-**Course:** [[CST412_01 Senior Development Proj]] · **Due:** Fri Dec 11, 11:59 PM · **Status:** Submitted
+**Course:** [[CST412_01 Senior Development Proj]] · **Due:** Fri Dec 11, 11:59 PM · **Status:** Submitted · 100/100
 
 [Open in Canvas](https://oit.instructure.com/courses/31770/assignments/512865)
 

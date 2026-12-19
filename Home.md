@@ -85,7 +85,8 @@ const dueSoon = assignments.where((p) => !p.submitted
   && (p.due >= now || (p.submittable && p.due >= today.minus({ days: 7 })))
 ).sort((p) => p.due, "asc").array().slice(0, 8);
 const dueThisWeek = assignments.where((p) => !p.submitted && p.due >= now && p.due <= today.plus({ days: 7 }).endOf("day")).length;
-const courses = dv.pages('"School/Canvas/Courses"').sort((p) => p.name, "asc");
+const courses = dv.pages('"School/Canvas/Courses"').where((p) => (p.assignments_total ?? 0) > 0).sort((p) => p.name, "asc");
+const shortCode = (code) => String(code ?? "").replace(/\s*\([^)]*\)\s*$/, "");
 
 // ── Header ──
 const header = el(root, "div", "home-header");
@@ -388,7 +389,7 @@ if (!courses.length) {
       const ext = el(name, "a", "home-ext");
       ext.href = a.url; ext.setAttr("aria-label", "Open in Canvas"); icon(ext, "ext");
     }
-    el(tr, "td", "home-muted", a.course_code ?? "");
+    el(tr, "td", "home-muted", shortCode(a.course_code));
     const due = el(tr, "td", "home-due");
     const days = Math.round(a.due.startOf("day").diff(today, "days").days);
     const timeTxt = a.due.toFormat("HH:mm") === "23:59" ? "" : `, ${a.due.toFormat("h:mm a")}`;
@@ -423,27 +424,141 @@ if (courses.length) {
     add.setAttr("aria-label", `New lecture note for ${c.name}`);
     add.onclick = (e) => {
       e.stopPropagation();
-      newNote("School/Lectures", `${today.toISODate()} ${c.code ?? "Lecture"}`, "Lecture", { course: `[[${c.file.name}]]` });
+      newNote("School/Lectures", `${today.toISODate()} ${shortCode(c.code) || "Lecture"}`, "Lecture", { course: `[[${c.file.name}]]` });
     };
   }
 }
 
 // ── Projects ──
+// GitHub fields (gh_*) are filled by the Projects sync Action; notes without a repo still show.
+const LANG = { TypeScript: "#3178c6", JavaScript: "#f1e05a", Python: "#3572a5", Rust: "#dea584", C: "#555555",
+  "C++": "#f34b7d", "C#": "#178600", Java: "#b07219", Go: "#00add8", HTML: "#e34c26", CSS: "#663399", Kotlin: "#a97bff",
+  Swift: "#f05138", Dart: "#00b4ab", Shell: "#89e051", Vue: "#41b883", Svelte: "#ff3e00", Ruby: "#701516", PHP: "#4f5d95", Lua: "#000080" };
+const lastActive = (p) => (p.gh_pushed ? DateTime.fromISO(String(p.gh_pushed)) : p.file.mtime);
+const projectStatus = (p) => {
+  const s = String(p.status ?? "active").toLowerCase();
+  return s === "active" && p.gh_pushed && now.diff(lastActive(p), "days").days > 14 ? "quiet" : s;
+};
 const projects = dv.pages('"Projects"').where((p) => !skip(p) && p.file.folder === "Projects" && p.status !== "archived")
   .array()
-  .sort((a, b) => ((a.status ?? "active") !== "active") - ((b.status ?? "active") !== "active") || b.file.mtime.toMillis() - a.file.mtime.toMillis())
-  .slice(0, 6);
-const projCard = card(side, "Projects");
+  .sort((a, b) => (projectStatus(a) !== "active") - (projectStatus(b) !== "active") || lastActive(b).toMillis() - lastActive(a).toMillis())
+  .slice(0, 8);
+const projCard = card(side, "Projects", projects.some((p) => p.gh_pushed) ? "from GitHub" : null);
 if (!projects.length) el(projCard, "div", "home-empty", "No project notes yet. Use “Project note” above.");
 for (const p of projects) {
-  const row = el(projCard, "div", "home-row home-project");
+  const row = el(projCard, "div", "home-project2");
   row.onclick = () => open(p.file.path);
-  icon(row, "folder");
-  const mid = el(row, "div", "home-grow");
-  el(mid, "div", "home-mono", p.file.name);
-  el(mid, "div", "home-small", `updated ${ago(p.file.mtime)} ago`);
-  const status = String(p.status ?? "active").toLowerCase();
-  el(row, "span", `home-pill is-${status}`, status[0].toUpperCase() + status.slice(1));
+  const top = el(row, "div", "home-project-top");
+  const name = el(top, "span", "home-mono home-grow home-ellipsis", p.file.name);
+  if (p.gh_private === true) { const lock = el(name, "span", "home-lock", " 🔒︎"); lock.setAttr("aria-label", "Private repo"); }
+  if (p.gh_url) {
+    const gh = el(top, "a", "home-ext");
+    gh.href = p.gh_url; gh.setAttr("aria-label", "Open on GitHub"); icon(gh, "ext");
+    gh.onclick = (e) => e.stopPropagation();
+  }
+  const status = projectStatus(p);
+  el(top, "span", `home-pill is-${status}`, status[0].toUpperCase() + status.slice(1));
+  if (p.gh_last_commit) el(row, "div", "home-commit home-ellipsis", `“${p.gh_last_commit}”`);
+  const meta = el(row, "div", "home-project-meta");
+  if (p.gh_language) {
+    const lang = el(meta, "span", "home-lang");
+    lang.createSpan({ cls: "home-lang-dot" }).style.background = LANG[p.gh_language] ?? "var(--text-faint)";
+    lang.appendText(p.gh_language);
+  }
+  el(meta, "span", null, p.gh_pushed ? `pushed ${ago(lastActive(p))} ago` : `note updated ${ago(p.file.mtime)} ago`);
+  if (p.gh_issues !== undefined && p.gh_issues !== null) el(meta, "span", null, `${p.gh_issues} issue${p.gh_issues === 1 ? "" : "s"}`);
+  const weeks = Array.isArray(p.gh_activity) ? p.gh_activity.map(Number) : [];
+  if (weeks.length) {
+    const spark = el(meta, "span", "home-spark");
+    spark.setAttr("title", `${weeks.reduce((a, b) => a + b, 0)} commits in the last ${weeks.length} weeks`);
+    const max = Math.max(1, ...weeks);
+    for (const w of weeks) {
+      const bar = el(spark, "i");
+      bar.style.height = `${Math.max(1, Math.round((w / max) * 16))}px`;
+      bar.style.opacity = w ? String(0.45 + 0.55 * (w / max)) : "0.25";
+    }
+  }
+}
+
+// ── AI usage (LLM Usage Monitor) ──
+// Reads the monitor's own cache file on whichever computer Obsidian is open on, so every device shows
+// its own figures. Nothing is written to the vault, so none of it is committed or pushed.
+// Desktop only (phones and tablets have no file access): the card is left out there.
+const USAGE = { refreshSeconds: 60, staleMinutes: 15, warn: 70, high: 90 };
+const nodeRequire = !app.isMobile && typeof window.require === "function" ? window.require : null;
+if (nodeRequire) {
+  const fs = nodeRequire("fs"), os = nodeRequire("os"), path = nodeRequire("path"), proc = nodeRequire("process");
+  const plat = proc.platform, xdg = proc.env.XDG_CONFIG_HOME;
+  const dataRoot = plat === "win32" ? proc.env.APPDATA
+    : plat === "darwin" ? path.join(os.homedir(), "Library", "Application Support")
+    : xdg && path.isAbsolute(xdg) ? xdg : path.join(os.homedir(), ".config");
+  const usageFile = path.join(dataRoot ?? ".", "ClaudeCodeUsageMonitor", "usage-cache.json");
+  const osName = { darwin: "macOS", win32: "Windows", linux: "Linux" }[plat] ?? plat;
+  const device = os.hostname().replace(/\.local$/, "");
+  const PROVIDERS = { claude_code: "Claude Code", codex: "Codex", cursor: "Cursor", opencode: "OpenCode", antigravity: "Antigravity" };
+  const span = (secs) => {
+    const m = Math.max(0, Math.round(secs / 60)), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60);
+    return d ? `${d}d ${h}h` : h ? `${h}h ${m % 60}m` : `${m}m`;
+  };
+  const money = (x) => `$${x.toFixed(x >= 100 ? 0 : 2)}`;
+
+  const usageMeta = createSpan({ cls: "home-meta", text: `${device} · ${osName}` });
+  const usageCard = card(side, "AI usage", usageMeta);
+  const usageBody = el(usageCard, "div", "home-usage");
+  const renderUsage = async () => {
+    let cache = null, missing = false;
+    try { cache = JSON.parse(await fs.promises.readFile(usageFile, "utf8")); }
+    catch (e) {
+      missing = e.code === "ENOENT";
+      if (!missing && usageBody.childElementCount) return; // caught the monitor mid-write: keep what's shown
+    }
+    usageBody.empty();
+    const nowSecs = Date.now() / 1000;
+    if (!cache) {
+      el(usageBody, "div", "home-empty", missing
+        ? `No LLM Usage Monitor data on this ${osName} computer. Install and start the monitor here to see it.`
+        : "Couldn't read the monitor's usage file.");
+      return;
+    }
+    const age = nowSecs - (cache.updated_unix ?? 0);
+    usageMeta.setText(`${device} · ${span(age)} ago`);
+    usageMeta.setAttr("title", `Read from ${usageFile}`);
+
+    const subs = Object.entries(cache.data ?? {}).filter(([k, v]) => k !== "__local__" && v && typeof v === "object");
+    if (!subs.length) el(usageBody, "div", "home-empty", "No subscriptions signed in to the monitor on this computer.");
+    for (const [key, u] of subs) {
+      const block = el(usageBody, "div", "home-usage-provider");
+      const top = el(block, "div", "home-usage-top");
+      el(top, "span", "home-mono home-grow", PROVIDERS[key] ?? key);
+      if (u.stale) el(top, "span", "home-chip", "not current");
+      const windows = [["Session", u.session], [u.weekly_label ?? "Week", u.weekly], ["Month", u.monthly], ["Credits", u.credits]];
+      for (const [label, w] of windows) {
+        if (!w || typeof w.percentage !== "number") continue;
+        const pct = Math.max(0, Math.min(100, w.percentage));
+        const resets = w.resets_at?.secs_since_epoch;
+        const row = el(block, "div", "home-usage-row");
+        row.setAttr("title", `${label}: ${pct.toFixed(1)}% used` + (resets ? `, resets in ${span(resets - nowSecs)}` : ""));
+        el(row, "span", "home-usage-label", label);
+        const bar = el(row, "div", "home-bar home-grow");
+        el(bar, "div", "home-bar-fill" + (pct >= USAGE.high ? " is-red" : pct >= USAGE.warn ? " is-amber" : "")).style.width = `${pct}%`;
+        el(row, "span", "home-usage-pct", `${Math.round(pct)}%`);
+        el(row, "span", "home-usage-reset", resets ? `↻ ${span(resets - nowSecs)}` : "");
+      }
+    }
+
+    const local = Object.values(cache.data?.__local__ ?? {}).filter((v) => v && typeof v === "object" && v.today);
+    if (local.length) {
+      const sum = (k) => local.reduce((s, v) => s + (Number(v[k]?.cost) || 0), 0);
+      el(usageBody, "div", "home-small home-usage-cost", `≈ ${money(sum("today"))} today · ${money(sum("month"))} this month at API prices`);
+    }
+    if (age > USAGE.staleMinutes * 60) {
+      el(usageBody, "div", "home-small home-usage-warn", `Not updated for ${span(age)}. Is the monitor running on this computer?`);
+    } else if (cache.poll_ok === false) {
+      el(usageBody, "div", "home-small home-usage-warn", "The monitor's last check failed; these are the previous figures.");
+    }
+  };
+  await renderUsage();
+  const usageTimer = setInterval(() => (root.isConnected ? renderUsage() : clearInterval(usageTimer)), USAGE.refreshSeconds * 1000);
 }
 
 // ── Recently edited ──

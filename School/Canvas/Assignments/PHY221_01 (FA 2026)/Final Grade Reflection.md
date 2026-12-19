@@ -6,7 +6,7 @@ course_code: "PHY221_01 (FA 2026)"
 title: "Final Grade Reflection"
 due: 2026-12-13T23:59:59-08:00
 points: 1
-submitted: false
+submitted: true
 submittable: true
 missing: false
 late: false
@@ -15,7 +15,7 @@ url: "https://oit.instructure.com/courses/31139/assignments/526112"
 ---
 # Final Grade Reflection
 
-**Course:** [[PHY221_01 General Physics w Calculus]] · **Due:** Sun Dec 13, 11:59 PM · **Status:** Not submitted
+**Course:** [[PHY221_01 General Physics w Calculus]] · **Due:** Sun Dec 13, 11:59 PM · **Status:** Submitted
 
 [Open in Canvas](https://oit.instructure.com/courses/31139/assignments/526112)
 
